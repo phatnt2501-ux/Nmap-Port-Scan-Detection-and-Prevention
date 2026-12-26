@@ -1,0 +1,24 @@
+# Chuyen luu luong vao hang doi NFQUEUE de Suricata chay inline (IPS).
+# __QUEUE__ duoc lab-mode.sh thay bang QUEUE_NUM trong lab.env.
+#
+# - "bypass": neu Suricata khong chay thi goi tin van di qua -> khong mat mang
+#   khi debug. (Dong thoi nghia la IPS chet = khong con chan; ghi vao bao cao.)
+# - Khong co "ct state established accept" de Suricata thay day du luu luong
+#   (can cho stream engine). Muon giam tai thi them dong do vao dau chain.
+# - Dung 'table; delete table; table {...}' de nap lai nhieu lan khong loi.
+table inet ipsq
+delete table inet ipsq
+table inet ipsq {
+  chain forward {
+    type filter hook forward priority 0; policy accept;
+    queue num __QUEUE__ bypass
+  }
+  chain input {
+    type filter hook input priority 0; policy accept;
+    queue num __QUEUE__ bypass
+  }
+  chain output {
+    type filter hook output priority 0; policy accept;
+    queue num __QUEUE__ bypass
+  }
+}

@@ -1,0 +1,16 @@
+[Unit]
+Description=Auto-block Nmap scanners from Suricata alerts
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/nmap-ids/autoblock.py --config /etc/nmap-ids/autoblock.json
+Restart=always
+RestartSec=2
+# Can quyen root (CAP_NET_ADMIN) de goi nft; han che them cac quyen khac
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

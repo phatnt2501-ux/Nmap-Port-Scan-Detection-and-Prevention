@@ -1,0 +1,21 @@
+# =============================================================================
+# local-suricata8-unique.rules  -  TUY CHON, chi cho Suricata 8.x tro len
+#
+# Tai lieu Suricata moi mo ta "detection_filter ... unique_on dst_port": dem
+# so CONG DICH KHAC NHAU thay vi dem so goi. Day la tieu chi sat voi dinh nghia
+# "quet cong" hon, va giam false positive do goi tin gui lai (retransmit).
+#
+# Rule chua duoc thu tren may that cua du an nay: chay "suricata -T" truoc.
+# Neu bao loi cu phap, dung local.rules la du; ghi lai su khac biet vao bao cao.
+# sid 3000001+ KHONG nam trong dai theo doi mac dinh cua autoblock.py; them
+# [3000001, 3000099] vao "sid_ranges" trong autoblock.json neu muon dung.
+# =============================================================================
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL NMAP many distinct TCP SYN ports"; \
+  flags:S,12; \
+  detection_filter:track by_src, count 15, seconds 10, unique_on dst_port; \
+  classtype:attempted-recon; sid:3000001; rev:1;)
+
+alert udp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL NMAP many distinct UDP ports"; \
+  detection_filter:track by_src, count 15, seconds 10, unique_on dst_port; \
+  classtype:attempted-recon; sid:3000002; rev:1;)

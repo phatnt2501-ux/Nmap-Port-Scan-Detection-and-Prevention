@@ -1,0 +1,49 @@
+# =============================================================================
+# local-ips.rules  -  CHE DO IPS INLINE (NFQUEUE): action DROP
+# Dat tai: /etc/suricata/rules/local-ips.rules
+#
+# Khac local.rules o 2 diem:
+#   1. action = drop
+#   2. dung detection_filter thay cho threshold "both".
+#      Ly do: "threshold type both" chi phat 1 alert moi chu ky -> chi 1 goi bi
+#      drop. detection_filter bao/drop MOI goi khop SAU KHI dat nguong trong cua
+#      so thoi gian, nen quet tiep bi chan ngay.
+#      (Cac goi DUOI nguong van lot qua - day la gioi han co ban cua cach tiep
+#       can theo nguong, can neu trong bao cao.)
+# sid 2000001-2000099 cung duoc autoblock.py theo doi: sau khi bi drop, IP duoc
+# dua vao blacklist nftables de chan toan bo luu luong, khong chi goi quet.
+# =============================================================================
+
+drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL IPS NMAP FIN scan"; \
+  flags:F,12; \
+  detection_filter:track by_src, count 10, seconds 10; \
+  classtype:attempted-recon; sid:2000001; rev:2;)
+
+drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL IPS NMAP NULL scan"; \
+  flags:0; \
+  detection_filter:track by_src, count 10, seconds 10; \
+  classtype:attempted-recon; sid:2000002; rev:2;)
+
+drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL IPS NMAP Xmas scan"; \
+  flags:FPU,12; \
+  detection_filter:track by_src, count 10, seconds 10; \
+  classtype:attempted-recon; sid:2000003; rev:2;)
+
+drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL IPS NMAP Maimon scan"; \
+  flags:FA,12; flow:not_established; \
+  detection_filter:track by_src, count 10, seconds 10; \
+  classtype:attempted-recon; sid:2000004; rev:2;)
+
+drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL IPS NMAP ACK scan"; \
+  flags:A,12; flow:not_established; window:1024; \
+  detection_filter:track by_src, count 20, seconds 10; \
+  classtype:attempted-recon; sid:2000006; rev:2;)
+
+drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL IPS NMAP SYN/Connect scan"; \
+  flags:S,12; \
+  detection_filter:track by_src, count 30, seconds 5; \
+  classtype:attempted-recon; sid:2000005; rev:2;)
+
+drop udp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL IPS NMAP UDP scan"; \
+  detection_filter:track by_src, count 30, seconds 10; \
+  classtype:attempted-recon; sid:2000007; rev:2;)

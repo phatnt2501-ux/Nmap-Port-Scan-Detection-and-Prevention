@@ -1,0 +1,19 @@
+# Bang blacklist cho phan phan ung tu dong. Nap bang: nft -f ids-blacklist.nft
+# - Moi phan tu co timeout -> tu het han, han che chan nham vinh vien.
+# - prerouting, priority -300 (< raw): chan TRUOC conntrack va TRUOC hang doi
+#   NFQUEUE cua Suricata, ap dung ca luu luong di qua (forward) lan vao may (input).
+table inet ids {
+  set blacklist4 {
+    type ipv4_addr
+    flags timeout
+  }
+  set blacklist6 {
+    type ipv6_addr
+    flags timeout
+  }
+  chain pre {
+    type filter hook prerouting priority -300; policy accept;
+    ip  saddr @blacklist4 counter drop
+    ip6 saddr @blacklist6 counter drop
+  }
+}

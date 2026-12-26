@@ -1,0 +1,27 @@
+{
+  "_comment": "Cau hinh cho autoblock.py. Dat tai /etc/nmap-ids/autoblock.json",
+
+  "eve_path": "/var/log/suricata/eve.json",
+  "sid_ranges": [[1000001, 1000099], [2000001, 2000099]],
+
+  "block_seconds": 600,
+  "cooldown_seconds": 60,
+  "max_blocks_per_minute": 20,
+
+  "whitelist": [
+    "127.0.0.0/8",
+    "::1/128",
+    "10.0.1.1/32",
+    "10.0.2.1/32"
+  ],
+  "protected_networks": [
+    "10.0.2.0/24"
+  ],
+
+  "nft_family": "inet",
+  "nft_table": "ids",
+  "nft_set4": "blacklist4",
+  "nft_set6": "blacklist6",
+
+  "action_log": "/var/log/autoblock.jsonl"
+}

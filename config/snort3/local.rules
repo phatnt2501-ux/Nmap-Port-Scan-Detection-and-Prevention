@@ -1,0 +1,39 @@
+# =============================================================================
+# Snort 3 local.rules - phan SO SANH voi Suricata
+# Dat tai: /etc/snort/rules/local.rules   (chay voi: snort -R <file>)
+#
+# Snort 3 khong co "threshold" trong rule (da chuyen sang rate_filter/
+# event_filter), nen dung detection_filter: bao moi goi khop SAU KHI dat nguong.
+# sid 1000011-1000017 de khong trung voi Suricata.
+# Muon chay inline chan that: doi "alert" -> "drop" (hoac "block") va chay
+# voi DAQ afpacket/nfq, tham so -Q.
+# =============================================================================
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL NMAP FIN scan"; \
+  flags:F,12; \
+  detection_filter:track by_src, count 10, seconds 10; \
+  classtype:attempted-recon; sid:1000011; rev:2;)
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL NMAP NULL scan"; \
+  flags:0; \
+  detection_filter:track by_src, count 10, seconds 10; \
+  classtype:attempted-recon; sid:1000012; rev:2;)
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL NMAP Xmas scan"; \
+  flags:FPU,12; \
+  detection_filter:track by_src, count 10, seconds 10; \
+  classtype:attempted-recon; sid:1000013; rev:2;)
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL NMAP Maimon scan"; \
+  flags:FA,12; flow:not_established; \
+  detection_filter:track by_src, count 10, seconds 10; \
+  classtype:attempted-recon; sid:1000014; rev:2;)
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL NMAP SYN/Connect scan"; \
+  flags:S,12; \
+  detection_filter:track by_src, count 30, seconds 5; \
+  classtype:attempted-recon; sid:1000015; rev:2;)
+
+alert udp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL NMAP UDP scan"; \
+  detection_filter:track by_src, count 30, seconds 10; \
+  classtype:attempted-recon; sid:1000017; rev:2;)
