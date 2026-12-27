@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Sat Dec 26 21:09:30 2026 as: /usr/lib/nmap/nmap -sT -T4 -p 1-1000 -n -Pn -oG results/ids-20261226-205722/nmap/ids-007.gnmap 10.0.2.10
+Host: 10.0.2.10 ()	Status: Up
+Host: 10.0.2.10 ()	Ports: 	Ignored State: filtered (1000)
+# Nmap done at Sat Dec 26 21:11:12 2026 -- 1 IP address (1 host up) scanned in 101.96 seconds

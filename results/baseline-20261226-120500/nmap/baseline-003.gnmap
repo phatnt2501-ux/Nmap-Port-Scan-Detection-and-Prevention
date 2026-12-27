@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Sat Dec 26 12:09:01 2026 as: /usr/lib/nmap/nmap -sN -T4 -p 1-1000 -n -Pn -oG results/baseline-20261226-120500/nmap/baseline-003.gnmap 10.0.2.10
+Host: 10.0.2.10 ()	Status: Up
+Host: 10.0.2.10 ()	Ports: 	Ignored State: open|filtered (1000)
+# Nmap done at Sat Dec 26 12:10:44 2026 -- 1 IP address (1 host up) scanned in 102.31 seconds
